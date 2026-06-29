@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertinence Checker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/main.css">
+</head>
+<body>
+    <div class="container py-5">
+        <header class="text-center mb-5">
+            <h1>Pertinence Checker</h1>
+            <p class="lead">Evaluate how pertinent a customer's answer is to your question or argument.</p>
+        </header>
+
+        <main>
+            <section class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Mistral API Key</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="apiKeyInput" class="form-label">Enter your Mistral API Key</label>
+                        <div class="input-group">
+                            <input type="password" class="form-control" id="apiKeyInput" placeholder="e.g., xxxxxx">
+                            <button class="btn btn-primary" id="saveApiKeyBtn">Save Key</button>
+                        </div>
+                        <div class="form-text">Your API key will be saved in your browser's local storage.</div>
+                    </div>
+                    <div class="alert alert-success d-none" id="apiKeySavedAlert">
+                        API Key saved successfully!
+                    </div>
+                </div>
+            </section>
+
+            <section class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Pertinence Evaluation</h5>
+                </div>
+                <div class="card-body">
+                    <form id="pertinenceForm">
+                        <div class="mb-3">
+                            <label for="questionInput" class="form-label">Question or Argument</label>
+                            <textarea class="form-control" id="questionInput" rows="3" placeholder="Enter your question or argument here..." required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="answerInput" class="form-label">Customer's Answer</label>
+                            <textarea class="form-control" id="answerInput" rows="3" placeholder="Enter the customer's answer here..." required></textarea>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary" id="evaluateBtn">
+                                <span class="spinner-border spinner-border-sm d-none" id="loadingSpinner"></span>
+                                Evaluate Pertinence
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Result</h5>
+                </div>
+                <div class="card-body text-center">
+                    <div class="display-4 fw-bold" id="scoreDisplay">-</div>
+                    <p class="lead" id="scoreLabel">Enter inputs and click Evaluate to see the pertinence score.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center mt-5 text-muted">
+            <p>Uses Mistral's API to evaluate pertinence.</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="assets/main.js" defer></script>
+</body>
+</html>

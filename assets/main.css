@@ -1,0 +1,59 @@
+/* Custom styles for Pertinence Checker App */
+
+body {
+    background-color: #f8f9fa;
+}
+
+.card {
+    border: none;
+    border-radius: 0.5rem;
+}
+
+.card-header {
+    border-radius: 0.5rem 0.5rem 0 0 !important;
+}
+
+#scoreDisplay {
+    color: #0d6efd;
+}
+
+#apiKeySavedAlert {
+    margin-top: 1rem;
+}
+
+/* Loading state for evaluate button */
+#evaluateBtn:disabled {
+    cursor: not-allowed;
+}
+
+/* Score color based on value */
+.high-score {
+    color: #198754;
+}
+
+.medium-score {
+    color: #ffc107;
+}
+
+.low-score {
+    color: #dc3545;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .display-4 {
+        font-size: 3rem;
+    }
+}
+
+/* Focus states for inputs */
+.form-control:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+/* Button hover effects */
+.btn-primary:hover {
+    background-color: #0b5ed7;
+    border-color: #0a58ca;
+}
